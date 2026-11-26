@@ -1,0 +1,49 @@
+SALES VALIDATION REPORT
+Status: CSV cleaning and reconciliation tested successfully.
+
+Documented consistency rule:
+- Likely sales/revenue columns are detected using the project helper.
+- Negative sales values are retained as possible returns, refunds, or adjustments.
+- Unparseable sales values are missing and excluded from totals.
+- Exact duplicate rows are removed only in the cleaned output.
+- Oracle and Power BI checks require exported result CSV files supplied with
+  --oracle-csv and --powerbi-csv.
+
+Original CSV: C:\Users\Admin\OneDrive\Desktop\HCL-NASSCOM-PROJECT\HCL_Sales_Performance_Dashboard\dataset\retail_sales_dataset.csv
+Cleaned CSV: C:\Users\Admin\OneDrive\Desktop\HCL-NASSCOM-PROJECT\HCL_Sales_Performance_Dashboard\dataset\cleaned_sales.csv
+Original row count: 1,000
+Cleaned row count: 1,000
+Original duplicate rows: 0
+Cleaned duplicate rows: 0
+Original missing values: 0
+Cleaned missing values: 0
+Invalid date records in original (Date): 0
+Invalid date records in cleaned (date): 0
+Original sales column: Total Amount
+Cleaned sales column: total_amount
+Original total sales: 456000.0
+Cleaned total sales: 456000.0
+Sales reconciliation (0.1% threshold): PASS (0.0000% absolute difference)
+Cleaned-minus-original sales difference: 0.000000
+
+Top 10 products:
+- NOT TESTED: actual sales and product columns are not available
+
+Monthly sales trend:
+- 2023-01: 35450.000000
+- 2023-02: 44060.000000
+- 2023-03: 28990.000000
+- 2023-04: 33870.000000
+- 2023-05: 53150.000000
+- 2023-06: 36715.000000
+- 2023-07: 35465.000000
+- 2023-08: 36960.000000
+- 2023-09: 23620.000000
+- 2023-10: 46580.000000
+- 2023-11: 34920.000000
+- 2023-12: 44690.000000
+- 2024-01: 1530.000000
+
+Oracle reconciliation: NOT TESTED (no export supplied)
+
+Power BI reconciliation: NOT TESTED (no export supplied)

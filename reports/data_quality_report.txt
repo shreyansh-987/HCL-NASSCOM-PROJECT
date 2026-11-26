@@ -1,0 +1,42 @@
+SALES DATA QUALITY REPORT
+Source file: C:\Users\Admin\OneDrive\Desktop\HCL-NASSCOM-PROJECT\HCL_Sales_Performance_Dashboard\dataset\retail_sales_dataset.csv
+Rows: 1,000
+Columns: 9
+
+Column names and data types:
+- Transaction ID: int64
+- Date: str
+- Customer ID: str
+- Gender: str
+- Age: int64
+- Product Category: str
+- Quantity: int64
+- Price per Unit: int64
+- Total Amount: int64
+
+Missing values by column:
+- None found
+
+Exact duplicate rows: 0
+
+Invalid date values:
+- Date: 0
+
+Negative values in likely sales columns:
+- Total Amount: 0 negative value(s); review as possible returns, adjustments, or data errors
+
+Cleaning decisions used by data_cleaning.py:
+- Column names are normalized to lowercase snake_case.
+- Leading/trailing whitespace is removed from text values.
+- Rows identical after column-name normalization and text trimming are removed from the cleaned output.
+- Recognized date columns are parsed; invalid entries become missing values.
+- Likely numeric sales, quantity, price, cost, profit, and discount fields are converted to numbers; unparseable entries become missing values.
+- Missing values and negative sales values are reported, not silently imputed or deleted. Negative sales may represent returns.
+- The source CSV is never modified.
+
+Cleaning run summary:
+- Rows written: 1,000
+- Duplicate rows removed: 0
+- Date columns converted: date
+- Numeric columns converted: quantity, price_per_unit, total_amount
+- Invalid dates and unparseable numeric values are represented as missing values in the cleaned file.

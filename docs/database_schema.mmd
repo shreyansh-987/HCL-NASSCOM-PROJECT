@@ -1,0 +1,56 @@
+erDiagram
+    SALES_STAGE {
+        NUMBER source_row_id PK
+        VARCHAR2 order_id
+        DATE order_date
+        VARCHAR2 product_name
+        VARCHAR2 category_name
+        VARCHAR2 region_name
+        NUMBER quantity
+        NUMBER sales_amount
+        NUMBER profit_amount
+    }
+
+    DIM_DATE {
+        NUMBER date_key PK
+        DATE calendar_date UK
+        NUMBER year_number
+        NUMBER quarter_number
+        NUMBER month_number
+        VARCHAR2 month_name
+        DATE month_start
+    }
+
+    DIM_PRODUCT {
+        NUMBER product_key PK
+        VARCHAR2 product_name UK
+    }
+
+    DIM_CATEGORY {
+        NUMBER category_key PK
+        VARCHAR2 category_name UK
+    }
+
+    DIM_REGION {
+        NUMBER region_key PK
+        VARCHAR2 region_name UK
+    }
+
+    FACT_SALES {
+        NUMBER sales_line_key PK
+        NUMBER source_row_id FK
+        NUMBER date_key FK
+        NUMBER product_key FK
+        NUMBER category_key FK
+        NUMBER region_key FK
+        VARCHAR2 order_id
+        NUMBER quantity
+        NUMBER sales_amount
+        NUMBER profit_amount
+    }
+
+    SALES_STAGE ||--|| FACT_SALES : "has source row"
+    DIM_DATE o|--o{ FACT_SALES : "optional date"
+    DIM_PRODUCT o|--o{ FACT_SALES : "optional product"
+    DIM_CATEGORY o|--o{ FACT_SALES : "optional category"
+    DIM_REGION o|--o{ FACT_SALES : "optional region"

@@ -1,0 +1,12 @@
+EDA INSIGHTS (calculated from the selected CSV)
+
+1. Total recorded sales are 456,000.00.
+2. The dataset contains 1,000 distinct orders.
+3. Average order value is 456.00, calculated as total sales divided by the available order count.
+4. Total recorded quantity is 2,514.00.
+5. The highest-sales month is 2023-05, with 53,150.00 in recorded sales.
+6. Sales in 2024-01 are 33,920.00 lower than in 2023-01; this compares only the first and last observed months.
+7. The leading category by recorded sales is Electronics (156,905.00).
+
+Metrics not available or limited by source columns:
+- Total profit (no profit column)
